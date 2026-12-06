@@ -1,0 +1,84 @@
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: end;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: bold;
+  font-size: 12px;
+}
+.field.grow { flex: 1 1 160px; }
+.line-row { display: flex; flex: 1 1 100%; gap: 8px 12px; align-items: end; }
+.field.wide, .check.wide { flex: 1 1 100%; }
+.field.range { flex: 1 1 140px; }
+
+input[type="text"], input[type="url"], input[type="number"], select, textarea {
+  font: 13px Verdana, Tahoma, sans-serif;
+  padding: 3px 5px;
+  border: 2px inset #b9c0cf;
+  background: #fff;
+  min-width: 0;
+  width: 100%;
+}
+.field.num input { width: 4.5em; }
+textarea { font-family: "Courier New", monospace; font-size: 12px; resize: vertical; }
+input[type="color"] {
+  width: 48px;
+  height: 28px;
+  padding: 1px;
+  border: 2px inset #b9c0cf;
+  background: #fff;
+  cursor: pointer;
+}
+input[type="range"] { width: 100%; accent-color: var(--sea); }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding-bottom: 4px;
+}
+.check input { accent-color: var(--sea); width: 16px; height: 16px; margin: 0; }
+.keep { margin-top: 2px; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+.chips legend {
+  font-weight: bold;
+  font-size: 12px;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.chips label { position: relative; }
+.chips input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.chips span {
+  display: inline-block;
+  font: bold 11px Tahoma, Verdana, sans-serif;
+  padding: 3px 9px;
+  background: linear-gradient(180deg, #ffffff, var(--foam));
+  border: 1px solid var(--sea);
+  border-radius: 10px;
+  color: var(--deep);
+}
+.chips label:hover span { background: var(--butter); }
+.chips input:checked + span { background: var(--deep); color: #fff; border-color: var(--deep); }
+.chips input:focus-visible + span { outline: 3px dashed var(--sea); outline-offset: 2px; }
