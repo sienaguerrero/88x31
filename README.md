@@ -20,7 +20,17 @@ The fonts are system fonts (Verdana, Tahoma, Arial Black, and so on), so a phone
 
 ## How it draws
 
-Each button is drawn pixel by pixel on an 88x31 canvas. The enlarged preview, the actual-size preview, and the saved file all come from the same canvas, so what you see is what you get. The GIF encoder in `site/gif.js` is copied from the [Sparkle GIF Maker](https://blinkie.siena.codes) and has no dependencies.
+Each button is drawn pixel by pixel on an 88x31 canvas. The enlarged preview, the actual-size preview, and the saved file all come from the same canvas, so what you see is what you get. The GIF encoder in `site/js/gif.js` is copied from the [Sparkle GIF Maker](https://blinkie.siena.codes) and has no dependencies.
+
+## Where things live
+
+The scripts are plain files that share one global scope, loaded in order at the bottom of `site/index.html`. A file can use anything from a file listed above it.
+
+- `site/js/settings.js`: the starting button, the examples, the background choices and the animation timings. Add an example here.
+- `site/js/helpers.js`: the canvas size, the seeded random numbers, color mixing, and pixel blending.
+- `site/js/draw/`: one file per layer, in the order they're drawn: `background.js`, `icon.js` (the pixel icons live here too), `text.js`, `animation.js` (twinkle and shine), and `border.js`. `render.js` stacks them.
+- `site/js/ui/`: the page. `controls.js` reads and writes the form, `preview.js` draws and animates the preview, `code.js` writes the link HTML, `save.js` saves PNGs and GIFs, `presets.js` builds the example buttons, and `start.js` wires it all up.
+- `site/css/`: one file per part of the page. `index.html` links them in order, and that order is the cascade.
 
 ## Going live
 
