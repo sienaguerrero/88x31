@@ -1,0 +1,15 @@
+.btn {
+  display: inline-block;
+  font: bold 12px Tahoma, Verdana, sans-serif;
+  color: var(--ink);
+  padding: 4px 12px;
+  background: linear-gradient(180deg, #ffffff, var(--silver));
+  border: 2px solid;
+  border-color: var(--silver-hi) var(--silver-lo) var(--silver-lo) var(--silver-hi);
+  outline: 1px solid #4a5163;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: linear-gradient(180deg, #ffffff, var(--butter)); }
+.btn:active, .btn[aria-pressed="true"] { border-color: var(--silver-lo) var(--silver-hi) var(--silver-hi) var(--silver-lo); }
+.btn:disabled { color: #8a91a3; cursor: not-allowed; background: var(--silver); }

@@ -1,0 +1,16 @@
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+}
+.preset {
+  all: unset;
+  display: block;
+  cursor: pointer;
+  line-height: 0;
+}
+.preset canvas { width: 88px; height: 31px; image-rendering: pixelated; }
+.preset:hover canvas { outline: 2px solid var(--butter); }
