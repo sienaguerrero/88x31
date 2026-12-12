@@ -16,6 +16,12 @@ python3 -m http.server 4241 --directory site
 
 Then open http://localhost:4241.
 
+To have the page update each time you save HTML, CSS or JavaScript, use Vite instead. It needs Node, and a connection the first time; after that, add `--offline` after `npx` to run it without one.
+
+```bash
+npx vite@8 site --port 4241
+```
+
 The fonts are system fonts (Verdana, Tahoma, Arial Black, and so on), so a phone without them falls back to its own sans-serif.
 
 ## How it draws
